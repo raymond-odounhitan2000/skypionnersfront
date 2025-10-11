@@ -30,26 +30,41 @@ export interface WeatherData {
 export interface LocationData {
   id: string;
   name: string;
-  coordinates: { lat: number; lon: number; };
+  latitude: number;
+  longitude: number;
   currentAQI: number;
   dominantPollutant: Pollutant;
   pollutants: PollutantData[];
-  weather: WeatherData;
-  forecast: AQIDataPoint[];
-  historical: AQIDataPoint[];
+  weather: {
+    temperature: number;
+    humidity: number;
+    windSpeed: number;
+    windDirection: string;
+    pressure?: number;
+    weatherCode?: number;
+    feelsLike?: number;
+  };
+  forecast: Array<{ hour: string; aqi: number }>;
+  historical: Array<{ hour: string; aqi: number }>;
   satelliteAQI: number;
   groundAQI: number;
+  continent?: string;
+  country?: string;
+  timezone?: string;
 }
 
 export interface UserPreferences {
+  id: string;
   name: string;
   email: string;
-  favoriteLocations: string[]; // array of location IDs
-  healthConditions: string[]; // e.g., ["Asthma", "Allergies"]
+  avatarUrl: string;
+  favoriteLocations: string[];
+  healthConditions: string[];
   notifications: {
     push: boolean;
     email: boolean;
   };
+  refreshInterval: number; // in minutes
 }
 
 export interface AppNotification {
@@ -58,6 +73,29 @@ export interface AppNotification {
   message: string;
   timestamp: string;
   read: boolean;
+  type?: 'improvement' | 'warning' | 'critical' | 'good_news' | 'weather_alert' | 'health_recommendation' | 'forecast' | 'info';
 }
 
-export type View = 'dashboard' | 'learn' | 'settings' | 'my-health' | 'map';
+export type View = 'dashboard' | 'map' | 'learn' | 'health' | 'favorites' | 'settings';
+
+export interface PollutantExplanation {
+  definition: {
+    title: string;
+    text: string;
+    analogy: string;
+  };
+  sources: {
+    title: string;
+    human: string[];
+    natural: string[];
+  };
+  healthEffects: {
+    title: string;
+    general: string;
+    sensitiveGroups: string;
+  };
+    advice: {
+    title: string;
+    text: string[];
+  };
+}

@@ -13,9 +13,70 @@ export const AQI_LEVELS = {
 
 export const MOCK_LOCATIONS: LocationData[] = [
   {
+    id: 'paris',
+    name: 'Paris, France',
+    latitude: 48.8566,
+    longitude: 2.3522,
+    currentAQI: 65,
+    dominantPollutant: Pollutant.NO2,
+    pollutants: [
+      { name: Pollutant.NO2, value: 35, unit: 'µg/m³', level: 'Good', trend: [30, 32, 35, 33, 34, 35] },
+      { name: Pollutant.O3, value: 70, unit: 'µg/m³', level: 'Moderate', trend: [65, 68, 70, 72, 71, 70] },
+      { name: Pollutant.SO2, value: 8, unit: 'µg/m³', level: 'Good', trend: [6, 7, 8, 7, 8, 8] },
+      { name: Pollutant.PM25, value: 40, unit: 'µg/m³', level: 'Moderate', trend: [35, 38, 40, 42, 41, 40] },
+      { name: Pollutant.CO, value: 1.0, unit: 'ppm', level: 'Good', trend: [0.8, 0.9, 1.0, 1.1, 1.0, 1.0] },
+    ],
+    weather: { temperature: 18, humidity: 70, windSpeed: 12, windDirection: 'W' },
+    forecast: Array.from({ length: 24 }, (_, i) => ({ hour: `${String(i).padStart(2, '0')}:00`, aqi: 60 + Math.sin(i / 4) * 10 + Math.random() * 8 })),
+    historical: Array.from({ length: 30 }, (_, i) => ({ hour: `Day ${i+1}`, aqi: 65 + Math.cos(i / 5) * 15 + Math.random() * 10 })),
+    satelliteAQI: 68,
+    groundAQI: 63,
+  },
+  {
+    id: 'london',
+    name: 'London, UK',
+    latitude: 51.5074,
+    longitude: -0.1278,
+    currentAQI: 55,
+    dominantPollutant: Pollutant.PM25,
+    pollutants: [
+      { name: Pollutant.NO2, value: 30, unit: 'µg/m³', level: 'Good', trend: [28, 29, 30, 31, 30, 30] },
+      { name: Pollutant.O3, value: 65, unit: 'µg/m³', level: 'Moderate', trend: [60, 62, 65, 68, 66, 65] },
+      { name: Pollutant.SO2, value: 6, unit: 'µg/m³', level: 'Good', trend: [5, 5, 6, 6, 6, 6] },
+      { name: Pollutant.PM25, value: 35, unit: 'µg/m³', level: 'Moderate', trend: [30, 32, 35, 38, 36, 35] },
+      { name: Pollutant.CO, value: 0.9, unit: 'ppm', level: 'Good', trend: [0.7, 0.8, 0.9, 1.0, 0.9, 0.9] },
+    ],
+    weather: { temperature: 15, humidity: 75, windSpeed: 18, windDirection: 'SW' },
+    forecast: Array.from({ length: 24 }, (_, i) => ({ hour: `${String(i).padStart(2, '0')}:00`, aqi: 50 + Math.sin(i / 3) * 8 + Math.random() * 6 })),
+    historical: Array.from({ length: 30 }, (_, i) => ({ hour: `Day ${i+1}`, aqi: 55 + Math.cos(i / 4) * 12 + Math.random() * 8 })),
+    satelliteAQI: 58,
+    groundAQI: 53,
+  },
+  {
+    id: 'tokyo',
+    name: 'Tokyo, Japan',
+    latitude: 35.6762,
+    longitude: 139.6503,
+    currentAQI: 45,
+    dominantPollutant: Pollutant.O3,
+    pollutants: [
+      { name: Pollutant.NO2, value: 20, unit: 'µg/m³', level: 'Good', trend: [18, 19, 20, 21, 20, 20] },
+      { name: Pollutant.O3, value: 55, unit: 'µg/m³', level: 'Moderate', trend: [50, 52, 55, 58, 56, 55] },
+      { name: Pollutant.SO2, value: 4, unit: 'µg/m³', level: 'Good', trend: [3, 3, 4, 4, 4, 4] },
+      { name: Pollutant.PM25, value: 25, unit: 'µg/m³', level: 'Good', trend: [20, 22, 25, 28, 26, 25] },
+      { name: Pollutant.CO, value: 0.7, unit: 'ppm', level: 'Good', trend: [0.5, 0.6, 0.7, 0.8, 0.7, 0.7] },
+    ],
+    weather: { temperature: 20, humidity: 60, windSpeed: 10, windDirection: 'E' },
+    forecast: Array.from({ length: 24 }, (_, i) => ({ hour: `${String(i).padStart(2, '0')}:00`, aqi: 40 + Math.sin(i / 5) * 10 + Math.random() * 5 })),
+    historical: Array.from({ length: 30 }, (_, i) => ({ hour: `Day ${i+1}`, aqi: 45 + Math.cos(i / 6) * 10 + Math.random() * 7 })),
+    satelliteAQI: 48,
+    groundAQI: 43,
+  },
+  {
     id: 'nyc',
     name: 'New York City, USA',
-    coordinates: { lat: 40.7128, lon: -74.0060 },
+    latitude: 40.7128,
+    longitude: -74.0060,
     currentAQI: 78,
     dominantPollutant: Pollutant.O3,
     pollutants: [
@@ -34,7 +95,8 @@ export const MOCK_LOCATIONS: LocationData[] = [
   {
     id: 'la',
     name: 'Los Angeles, USA',
-    coordinates: { lat: 34.0522, lon: -118.2437 },
+    latitude: 34.0522,
+    longitude: -118.2437,
     currentAQI: 110,
     dominantPollutant: Pollutant.PM25,
     pollutants: [
@@ -50,158 +112,20 @@ export const MOCK_LOCATIONS: LocationData[] = [
     satelliteAQI: 115,
     groundAQI: 108,
   },
-  {
-    id: 'london',
-    name: 'London, UK',
-    coordinates: { lat: 51.5074, lon: -0.1278 },
-    currentAQI: 65,
-    dominantPollutant: Pollutant.NO2,
-    pollutants: [
-      { name: Pollutant.NO2, value: 48, unit: 'µg/m³', level: 'Moderate', trend: [40, 42, 45, 50, 47, 48] },
-      { name: Pollutant.O3, value: 55, unit: 'µg/m³', level: 'Moderate', trend: [50, 52, 55, 53, 56, 55] },
-      { name: Pollutant.SO2, value: 6, unit: 'µg/m³', level: 'Good', trend: [5, 6, 6, 5, 7, 6] },
-      { name: Pollutant.PM25, value: 22, unit: 'µg/m³', level: 'Good', trend: [20, 21, 23, 22, 24, 22] },
-      { name: Pollutant.CO, value: 0.9, unit: 'ppm', level: 'Good', trend: [0.8, 0.9, 1.0, 0.9, 0.9, 0.9] },
-    ],
-    weather: { temperature: 15, humidity: 75, windSpeed: 20, windDirection: 'SW' },
-    forecast: Array.from({ length: 24 }, (_, i) => ({ hour: `${String(i).padStart(2, '0')}:00`, aqi: 60 + Math.sin(i / 4) * 10 + Math.random() * 5 })),
-    historical: Array.from({ length: 30 }, (_, i) => ({ hour: `Day ${i+1}`, aqi: 65 + Math.cos(i / 5) * 15 + Math.random() * 10 })),
-    satelliteAQI: 68,
-    groundAQI: 64,
-  },
-  {
-    id: 'tokyo',
-    name: 'Tokyo, Japan',
-    coordinates: { lat: 35.6895, lon: 139.6917 },
-    currentAQI: 55,
-    dominantPollutant: Pollutant.PM25,
-    pollutants: [
-      { name: Pollutant.NO2, value: 30, unit: 'µg/m³', level: 'Good', trend: [25, 28, 30, 32, 29, 30] },
-      { name: Pollutant.O3, value: 60, unit: 'µg/m³', level: 'Moderate', trend: [55, 58, 62, 60, 61, 60] },
-      { name: Pollutant.SO2, value: 4, unit: 'µg/m³', level: 'Good', trend: [3, 4, 4, 5, 4, 4] },
-      { name: Pollutant.PM25, value: 18, unit: 'µg/m³', level: 'Good', trend: [15, 17, 19, 18, 20, 18] },
-      { name: Pollutant.CO, value: 0.7, unit: 'ppm', level: 'Good', trend: [0.6, 0.7, 0.8, 0.7, 0.7, 0.7] },
-    ],
-    weather: { temperature: 18, humidity: 60, windSpeed: 12, windDirection: 'E' },
-    forecast: Array.from({ length: 24 }, (_, i) => ({ hour: `${String(i).padStart(2, '0')}:00`, aqi: 50 + Math.sin(i / 5) * 8 + Math.random() * 6 })),
-    historical: Array.from({ length: 30 }, (_, i) => ({ hour: `Day ${i+1}`, aqi: 55 + Math.cos(i / 4) * 12 + Math.random() * 8 })),
-    satelliteAQI: 58,
-    groundAQI: 54,
-  },
-  {
-    id: 'sydney',
-    name: 'Sydney, Australia',
-    coordinates: { lat: -33.8688, lon: 151.2093 },
-    currentAQI: 40,
-    dominantPollutant: Pollutant.O3,
-    pollutants: [
-      { name: Pollutant.NO2, value: 15, unit: 'µg/m³', level: 'Good', trend: [12, 14, 16, 15, 17, 15] },
-      { name: Pollutant.O3, value: 45, unit: 'µg/m³', level: 'Good', trend: [40, 42, 46, 44, 47, 45] },
-      { name: Pollutant.SO2, value: 3, unit: 'µg/m³', level: 'Good', trend: [2, 3, 3, 4, 3, 3] },
-      { name: Pollutant.PM25, value: 10, unit: 'µg/m³', level: 'Good', trend: [8, 9, 11, 10, 12, 10] },
-      { name: Pollutant.CO, value: 0.5, unit: 'ppm', level: 'Good', trend: [0.4, 0.5, 0.6, 0.5, 0.5, 0.5] },
-    ],
-    weather: { temperature: 25, humidity: 68, windSpeed: 18, windDirection: 'NE' },
-    forecast: Array.from({ length: 24 }, (_, i) => ({ hour: `${String(i).padStart(2, '0')}:00`, aqi: 35 + Math.sin(i / 6) * 10 + Math.random() * 5 })),
-    historical: Array.from({ length: 30 }, (_, i) => ({ hour: `Day ${i+1}`, aqi: 40 + Math.cos(i / 3) * 10 + Math.random() * 7 })),
-    satelliteAQI: 42,
-    groundAQI: 39,
-  }
 ];
 
 export const MOCK_USER: UserPreferences = {
+  id: 'user-123',
   name: 'Alex Rider',
   email: 'alex.r@example.com',
-  favoriteLocations: ['nyc'],
+  avatarUrl: 'https://i.pravatar.cc/150?u=alex.rider@example.com',
+  favoriteLocations: ['paris', 'london', 'tokyo', 'nyc', 'la', 'beijing', 'delhi', 'sydney'],
   healthConditions: ['Asthma'],
   notifications: {
     push: true,
     email: false,
   },
-};
-
-export const POLLUTANT_EXPLANATIONS = {
-  'NO₂': `
-    ### What is it?
-    Nitrogen Dioxide (NO₂) is a reddish-brown gas that is a primary contributor to urban smog and acid rain.
-
-    ### Sources
-    - **Vehicle Emissions**: Cars, trucks, and buses, especially diesel engines.
-    - **Power Plants**: Burning of fossil fuels like coal, oil, and gas.
-    - **Industrial Boilers**: High-temperature combustion processes.
-
-    ### Health Effects
-    Aggravates respiratory diseases, particularly asthma, leading to coughing, wheezing, or difficulty breathing. Long-term exposure can decrease lung function.
-
-    ### Mitigation Tips
-    - Use public transportation or carpool.
-    - Avoid exercising near high-traffic areas.
-    - Support renewable energy initiatives.
-  `,
-  'O₃': `
-    ### What is it?
-    Ground-level Ozone (O₃) is not emitted directly into the air but is created by chemical reactions between oxides of nitrogen (NOx) and volatile organic compounds (VOCs) in the presence of sunlight.
-
-    ### Sources
-    Created from pollutants emitted by cars, power plants, industrial boilers, refineries, and chemical plants.
-
-    ### Health Effects
-    Can cause chest pain, coughing, throat irritation, and congestion. It can worsen bronchitis, emphysema, and asthma. Repeated exposure may permanently scar lung tissue.
-
-    ### Mitigation Tips
-    - Reduce driving during peak afternoon hours in the summer.
-    - Avoid using gasoline-powered lawn equipment on hot, sunny days.
-    - Conserve electricity to reduce emissions from power plants.
-  `,
-  'SO₂': `
-    ### What is it?
-    Sulfur Dioxide (SO₂) is a colorless gas with a sharp, pungent odor. It is a major component of acid rain.
-
-    ### Sources
-    - **Fossil Fuel Combustion**: Primarily from power plants and other industrial facilities.
-    - **Industrial Processes**: Smelting of mineral ores containing sulfur.
-    - **Natural Sources**: Volcanic eruptions.
-
-    ### Health Effects
-    Aggravates asthma and makes breathing difficult. Short-term exposure can be life-threatening for those with severe asthma. Contributes to the formation of particulate matter.
-
-    ### Mitigation Tips
-    - Support regulations that limit sulfur content in fuels.
-    - Conserve energy to reduce demand on power plants.
-  `,
-  'PM₂.₅': `
-    ### What is it?
-    Particulate Matter (PM₂.₅) refers to fine inhalable particles, with diameters that are generally 2.5 micrometers and smaller. These tiny particles can penetrate deep into the lungs and even enter the bloodstream.
-
-    ### Sources
-    - **Combustion**: Vehicle engines, power plants, wood burning, and wildfires.
-    - **Industrial Processes**: Factories and construction sites.
-    - **Secondary Formation**: Chemical reactions in the atmosphere.
-
-    ### Health Effects
-    Linked to a range of serious health problems, including premature death in people with heart or lung disease, nonfatal heart attacks, irregular heartbeat, aggravated asthma, and decreased lung function.
-
-    ### Mitigation Tips
-    - Use high-efficiency particulate air (HEPA) filters indoors.
-    - Avoid burning wood or trash.
-    - Wear a mask (N95 or higher) on days with high PM₂.₅ levels.
-  `,
-  'CO': `
-    ### What is it?
-    Carbon Monoxide (CO) is a colorless, odorless gas that can be harmful when inhaled in large amounts.
-
-    ### Sources
-    - **Incomplete Combustion**: Emitted from car exhausts, furnaces, gas stoves, and burning wood or other fuels.
-    - **Industrial Processes**: Common in industries like steel manufacturing.
-
-    ### Health Effects
-    Reduces the amount of oxygen that can be transported in the bloodstream to critical organs like the heart and brain. At high levels, it can cause dizziness, confusion, unconsciousness, and death.
-
-    ### Mitigation Tips
-    - Ensure proper ventilation for fuel-burning appliances.
-    - Never leave a car running in an enclosed space like a garage.
-    - Install a CO detector in your home.
-  `,
+  refreshInterval: 10, // in minutes
 };
 
 export const MOCK_NOTIFICATIONS: AppNotification[] = [
@@ -212,7 +136,9 @@ export const MOCK_NOTIFICATIONS: AppNotification[] = [
 
 export const IconLogo = () => (
     <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-4H7v-2h4V7h2v4h4v2h-4v4h-2z" fill="currentColor"/>
+        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M2 17L12 22L22 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M2 12L12 17L22 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
     </svg>
 );
 export const IconDashboard = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>;
@@ -225,5 +151,10 @@ export const IconWind = () => <svg xmlns="http://www.w3.org/2000/svg" className=
 export const IconTemp = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v1m0 14v1m-6.364-2.364l.707.707M6.343 6.343l.707-.707m12.728 0l-.707.707M17.657 17.657l-.707-.707M4 12H3m18 0h-1M12 6a2 2 0 100-4 2 2 0 000 4z" /></svg>;
 export const IconHumidity = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>;
 export const IconChevronDown = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>;
-export const IconHeart = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.682l1.318-1.364a4.5 4.5 0 016.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z" /></svg>;
-export const IconMap = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13v-6m0 6l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 16.382V5.618a1 1 0 00-1.447-.894L15 7m-6 0l6-3m0 0l-6-3m6 3L9 4" /></svg>;
+export const IconMap = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13v-6m0-4V3l5.553 2.776a1 1 0 01.447.894v10.764a1 1 0 01-1.447.894L15 17m-6 3v-6m6 6v-6m0 0l5.553-2.776a1 1 0 00.447-.894V5.618a1 1 0 00-1.447-.894L15 7" /></svg>;
+export const IconHealth = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 016.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z" /></svg>;
+
+export const IconLightbulb = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>;
+export const IconFactory = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h6m-6 4h6m-6 4h6" /></svg>;
+export const IconHeartbeat = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h5M4 14v5h5m11-5h-5v5M20 4h-5v5" /></svg>;
+export const IconShield = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 20.417l4.5-3.563A11.956 11.956 0 0112 13.944c2.256 0 4.386.68 6.188 1.892l4.5 3.563A12.02 12.02 0 0021 8.984a11.955 11.955 0 01-2.382-3.04z" /></svg>;

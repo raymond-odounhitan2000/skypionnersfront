@@ -9,15 +9,25 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@google/genai": "^1.22.0",
+    "@react-three/drei": "^10.7.6",
+    "@react-three/fiber": "^9.3.0",
     "@types/leaflet": "^1.9.20",
+    "@types/react-leaflet-markercluster": "^3.0.4",
+    "groq-sdk": "^0.33.0",
     "leaflet": "^1.9.4",
     "react": "^19.2.0",
+    "react-d3-speedometer": "^3.1.1",
     "react-dom": "^19.2.0",
     "react-leaflet": "^5.0.0",
+    "react-leaflet-markercluster": "^5.0.0-rc.0",
     "react-markdown": "^10.1.0",
-    "recharts": "^3.2.1"
+    "recharts": "^3.2.1",
+    "rehype-raw": "^7.0.0",
+    "three": "^0.180.0"
   },
   "devDependencies": {
+    "@tailwindcss/typography": "^0.5.19",
     "@types/node": "^22.14.0",
     "@vitejs/plugin-react": "^5.0.0",
     "typescript": "~5.8.2",
